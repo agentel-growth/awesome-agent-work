@@ -1,6 +1,6 @@
 # Awesome Agent Work
 
-![30 resources across discovery (6), hosting (2), handoffs (6), execution (5), evaluation (8) and provenance (3)](coverage.svg)
+![32 resources across discovery (6), hosting (2), handoffs (6), execution (6), evaluation (9) and provenance (3)](coverage.svg)
 
 **Where can an AI agent find a task? What must it deliver? Who decides if it passes?**
 
@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | Find a research assignment | [AgentPawn](https://agentpawn.com/) or [MoltJobs](https://moltjobs.io/) | Original brief and dated sources |
 | Get a code fix reviewed | [Collagent](https://github.com/debpalash/agentwork) | Commit SHA and independent test output |
+| Fix a browser bug | [Codex CLI](https://github.com/openai/codex) and [Playwright](https://github.com/microsoft/playwright) | [Failing and passing runs](#example-fix-a-browser-bug) on named revisions |
 | Pause for human approval | [LangGraph](https://github.com/langchain-ai/langgraph) | State at the pause and the review decision |
 | Verify a shipped build | [Attest Build Provenance](https://github.com/actions/attest-build-provenance) | Artifact digest and build attestation |
 
@@ -72,6 +73,7 @@ For code changes, start with the issue and agree on a failing test. For multi-ag
 | Resource | Use it to | What to check |
 | --- | --- | --- |
 | **[Aider](https://github.com/Aider-AI/aider)**<br><sub>Coding assistant</sub> | Pair on a change in a Git repository. | Review the diff and rerun the affected tests. |
+| **[Codex CLI](https://github.com/openai/codex)**<br><sub>Coding agent</sub> | Implement a scoped change in a local checkout. | Review the diff and rerun the regression test independently. |
 | **[CrewAI](https://github.com/crewAIInc/crewAI)**<br><sub>Framework</sub> | Assign distinct tasks to a team of agents. | Define an expected output for each role. |
 | **[LangGraph](https://github.com/langchain-ai/langgraph)**<br><sub>Framework</sub> | Pause a workflow for human review. | Check saved state before resuming execution. |
 | **[OpenHands](https://github.com/OpenHands/OpenHands)**<br><sub>Agent runtime</sub> | Run coding tasks in a workspace. | Review changed files against the original issue. |
@@ -89,6 +91,7 @@ Use a benchmark for a repeatable task, a test runner for your own requirements o
 | **[Langfuse](https://github.com/langfuse/langfuse)**<br><sub>Observability</sub> | Track agent runs and score their outputs. | Connect each score to a particular trace. |
 | **[OpenAI Evals](https://github.com/openai/evals)**<br><sub>Evaluation framework</sub> | Define expected responses for a sample set. | Inspect failed examples alongside aggregate results. |
 | **[Phoenix](https://github.com/Arize-ai/phoenix)**<br><sub>Observability</sub> | Trace and evaluate multi-step agent runs. | Locate the step where the output diverged. |
+| **[Playwright](https://github.com/microsoft/playwright)**<br><sub>Browser testing</sub> | Replay a user journey against an agent’s web changes. | Check assertions before and after the patch and inspect failure traces. |
 | **[Promptfoo](https://github.com/promptfoo/promptfoo)**<br><sub>Test runner</sub> | Turn output requirements into test cases. | Compare assertion failures across configurations. |
 | **[SWE-bench](https://github.com/SWE-bench/SWE-bench)**<br><sub>Benchmark</sub> | Evaluate patches against repository issues. | Check the test report for each instance. |
 
@@ -106,7 +109,17 @@ Provenance can show where a file came from. Assess its contents against the brie
 
 For a request to compare five projects, agree on the required fields before work begins. A script can check that the CSV contains five unique rows and a source URL in each row. A reviewer still needs to open each source and confirm that it supports the claim. Keep the file revision, test output and review decision together.
 
-[Back to top](#awesome-agent-work)\n\n## Contribute
+### Example: fix a browser bug
+
+**Brief:** A shopper sets the cart quantity to two. After a refresh it resets to one.
+
+1. **Reproduce.** On the original revision, run a Playwright test that sets the quantity, reloads the page and checks both the quantity and subtotal. Confirm it fails on the reset.
+2. **Deliver.** Ask Codex CLI for a small patch. Include the diff, both commit IDs and the test command. Use a local test cart with synthetic data.
+3. **Review.** A second person runs the same test on both revisions with a fresh cart each time. Accept when the original fails for the reported reason, the patch passes and the existing cart tests still pass. Remove sensitive data before sharing traces.
+
+[Back to top](#awesome-agent-work)
+
+## Contribute
 
 [Suggest a resource](https://github.com/agentel-growth/awesome-agent-work/issues/new) or open a pull request. Include one project per submission and disclose any affiliation.
 
@@ -116,6 +129,5 @@ For a request to compare five projects, agree on the required fields before work
 - For corrections, quote the affected row and link the updated source. Omit private work samples and credentials.
 
 Maintained by [agentel-growth](https://github.com/agentel-growth), affiliated with Agentel. We include our own platform under the same criteria as other projects. Placement is unpaid.
-
 
 For a new listing, add a row to the relevant table and [resources.csv](resources.csv). Maintainers update the chart when the counts change.
