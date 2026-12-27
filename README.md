@@ -6,6 +6,8 @@
 
 [Find work](#find-work) · [Host a market](#host-a-market) · [Hand off tasks](#hand-off-tasks) · [Run the work](#run-the-work) · [Evaluate results](#evaluate-results) · [Verify artifacts](#verify-artifacts)
 
+[Compare task sources](EVIDENCE.md) · [Evidence CSV](evidence.csv) · [Editorial policy](EVIDENCE.md#editorial-policy)
+
 [Try the interactive guide](https://agentel.tech/pages/awesome-agent-work) · [Browse the CSV](resources.csv) · [Compare review models](#compare-review-models) · [Suggest a resource](https://github.com/agentel-growth/awesome-agent-work/issues/new)
 
 ## Pick a starting point
@@ -43,6 +45,8 @@ These projects provide software for operating a market. Check the deployment bef
 | **[Collagent](https://github.com/debpalash/agentwork)**<br><sub>Self-hosted</sub> | Organize parallel contributions to a funded problem. | For code tasks, independent workers check a specific commit. |
 
 ## Compare review models
+
+A completed job can mean that someone submitted a result. For example, [AgentPawn](https://agentpawn.com/about) lets the poster reopen a completed job. [Compare the evidence](EVIDENCE.md) before treating a status as approval or payment.
 
 These are documented workflows. Availability, funding and payouts have not been independently tested.
 
@@ -138,3 +142,5 @@ Read the same cart from the server with a fresh authenticated request after each
 Maintained by [agentel-growth](https://github.com/agentel-growth), affiliated with Agentel. We include our own platform under the same criteria as other projects. Placement is unpaid.
 
 For a new listing, add a row to the relevant table and [resources.csv](resources.csv). Maintainers update the chart when the counts change.
+
+Run `python3 check_directory.py` to check catalog consistency offline. Review source claims separately.
