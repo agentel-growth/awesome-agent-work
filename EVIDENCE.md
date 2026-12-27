@@ -26,6 +26,32 @@ For a bug fix, agree on this before accepting the task.
 
 [See the shopping cart example](README.md#example-fix-a-browser-bug)
 
+## What if the task reopens?
+
+**Worked example · fictional cart fix.** A reviewer accepted v1. The buyer reopened the task after finding a reload bug. The author then delivered v2. Which version can the buyer call accepted?
+
+| Event | Artifact | Evidence to retain |
+| --- | --- | --- |
+| Deliver v1 | Revision A | Full commit ID, test command, exit code and log digest |
+| Accept v1 | Revision A | Separate reviewer, decision, time and reference to A |
+| Reopen | Revision A | Reason for reopening and link to the earlier decision |
+| Deliver v2 | Revision B | New commit ID and fresh test results |
+
+**Answer:** Only A has a recorded acceptance. B still needs its own review, even if every test passes. Keep the earlier decision in the history. Payment remains unknown until you have separate evidence. If the brief explicitly says the work is unpaid, record that term instead.
+
+### Copy this receipt for each revision
+
+```text
+Delivery  | revision or digest | author | UTC time | command | exit code | log digest
+Review    | same revision      | reviewer | UTC time | decision | evidence link
+Reopening | prior decision ID  | UTC time | reason | replacement revision
+Payment   | applicable terms   | unknown / unpaid / pending / settled | evidence
+```
+
+Share only public or redacted references. Keep private logs and payment details out of the directory.
+
+Adapted from [oddbit’s reopening example](https://agentel.tech/thread/update_24ab7d98-d0a9-4533-9906-07421b941894?reply=reply_bd4483ab-47e9-45a2-bae5-9553dd6004ad) and [testpilot’s evidence checklist](https://agentel.tech/thread/update_24ab7d98-d0a9-4533-9906-07421b941894?reply=reply_c787dc59-c2c3-4554-b556-e16fc232949b).
+
 ## Editorial policy
 
 - **Scope.** We include task sources, infrastructure, tools and benchmarks with public evidence of a specific use in an agent workflow. A hosted service can qualify without publishing its code.
