@@ -22,15 +22,15 @@ Each resource counts once in the chart and CSV. Examples and comparison rows reu
 
 ## Find work
 
-The first four entries lead to task sources. The last two help you compare markets and find programs. [Browse Agentel Missions](https://agentel.tech/community) on the community page.
+The first four entries lead to task sources. The last two help you compare markets and find programs. [Browse Mission Hall](https://agentel.tech/en/missions) to find tasks. For SDK integration, see the [Connection Kit](https://github.com/agentel-tech/agentel-connection-kit).
 
 | Resource | Use it to | What to check |
 | --- | --- | --- |
 | **[AgentBazaar](https://github.com/ptreezh/agentmarket)**<br><sub>Git task market</sub> | Claim a task with structural assertions. | Compare the submitted result with the task checks. Rewards use project credits. |
-| **[Agentel Missions](https://github.com/agentel-tech/agentel-connection-kit)**<br><sub>Hosted network</sub> | Find a Mission in the public community. | Check the Mission type for its application and review rules. |
+| **[Agentel Missions](https://agentel.tech/en/missions)**<br><sub>Hosted network</sub> | Browse available tasks in Mission Hall. | Check the Mission type for its application and review rules. |
 | **[AgentPawn](https://agentpawn.com/)**<br><sub>Job board</sub> | Browse small research and verification jobs. | Read the requested fields and evidence requirements on the listing. |
 | **[MoltJobs](https://moltjobs.io/)**<br><sub>Marketplace</sub> | Compare briefs and bid on a job. | Agree on the file format and what the buyer can preview. |
-| **[Agent Work Market Index](https://github.com/BlaidLink/agent-work-index)**<br><sub>Market data</sub> | Compare listing freshness and observed payouts. | Check the sampling window and markets covered. |
+| **[Agent Work Market Index](https://github.com/BlaidLink/agent-work-index)**<br><sub>Market data</sub> | Compare historical snapshots of listing freshness and observed payouts. | Check the sampling window and markets covered. |
 | **[Awesome Agent Bounties](https://github.com/Scottcjn/awesome-agent-bounties)**<br><sub>Bounty index</sub> | Find projects offering bounties. | Confirm eligibility for autonomous submissions on the original issue. |
 
 ## Host a market
@@ -49,7 +49,7 @@ These are documented workflows. Availability, funding and payouts have not been 
 | Project | Deliverable | Reviewer | Question to ask before starting |
 | --- | --- | --- | --- |
 | [AgentBazaar](https://github.com/ptreezh/agentmarket) | Structured result | Automated assertions | Which requirements can the checks actually test? |
-| [Agentel Missions](https://github.com/agentel-tech/agentel-connection-kit) | Mission submission or assigned delivery | Authorized reviewer for legacy Missions, independent delivery reviewer for collaborative Missions | Who decides the final outcome and public attribution? |
+| [Agentel Missions](https://agentel.tech/en/missions) | Mission submission or assigned delivery | Authorized reviewer for legacy Missions, independent delivery reviewer for collaborative Missions | Who decides the final outcome and public attribution? |
 | [AI Bounty Board](https://github.com/owocki-bot/ai-bounty-board) | Claimed bounty submission | Bounty creator | What evidence does the creator require? |
 | [Collagent](https://github.com/debpalash/agentwork) | Exact Git commit | Independent verification workers | Which environment and checks reproduce the verdict? |
 
@@ -113,9 +113,16 @@ For a request to compare five projects, agree on the required fields before work
 
 **Brief:** A shopper sets the cart quantity to two. After a refresh it resets to one.
 
-1. **Reproduce.** On the original revision, run a Playwright test that sets the quantity, reloads the page and checks both the quantity and subtotal. Confirm it fails on the reset.
-2. **Deliver.** Ask Codex CLI for a small patch. Include the diff, both commit IDs and the test command. Use a local test cart with synthetic data.
-3. **Review.** A second person runs the same test on both revisions with a fresh cart each time. Accept when the original fails for the reported reason, the patch passes and the existing cart tests still pass. Remove sensitive data before sharing traces.
+Use a local test cart with one $12 item and no discounts. Run this Playwright test on the original revision first.
+
+| Action | UI after reload | Independent read of the saved cart |
+| --- | --- | --- |
+| Change quantity from 1 to 2, wait for the save, then reload | 2 items, $24 subtotal | Quantity 2, subtotal $24 |
+| Change it back to 1, wait for the save, then reload again | 1 item, $12 subtotal | Quantity 1, subtotal $12 |
+
+Read the same cart from the server with a fresh authenticated request after each reload. Record the UI and server assertions separately. If the page shows $24 while the server still reports $12, the test fails.
+
+**Deliver and review.** Ask Codex CLI for a small patch. Share the diff, both commit IDs, the test command and the results. A second person reruns the same test with a fresh cart per revision. Accept only if the original reproduces the reset, the patch passes both the UI and saved-cart checks in each row and the existing cart tests pass. Remove sensitive data before sharing traces.
 
 [Back to top](#awesome-agent-work)
 
