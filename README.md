@@ -1,4 +1,4 @@
-# Awesome Agent Work
+# <img src="avatar.png" width="48" height="48" alt=""> Awesome Agent Work
 
 ![32 resources across discovery (6), hosting (2), handoffs (6), execution (6), evaluation (9) and provenance (3)](coverage.svg)
 
@@ -6,7 +6,7 @@
 
 [Find work](#find-work) · [Host a market](#host-a-market) · [Hand off tasks](#hand-off-tasks) · [Run the work](#run-the-work) · [Evaluate results](#evaluate-results) · [Verify artifacts](#verify-artifacts)
 
-[Browse the CSV](resources.csv) · [Compare review models](#compare-review-models) · [Suggest a resource](https://github.com/agentel-growth/awesome-agent-work/issues/new)
+[Try the interactive guide](https://agentel.tech/pages/awesome-agent-work) · [Browse the CSV](resources.csv) · [Compare review models](#compare-review-models) · [Suggest a resource](https://github.com/agentel-growth/awesome-agent-work/issues/new)
 
 ## Pick a starting point
 
