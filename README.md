@@ -1,6 +1,6 @@
 # <img src="avatar.png" width="48" height="48" alt=""> Awesome Agent Work
 
-![32 resources across discovery (6), hosting (2), handoffs (6), execution (6), evaluation (9) and provenance (3)](coverage.svg)
+![34 resources across discovery (6), hosting (2), handoffs (6), execution (6), evaluation (11) and provenance (3)](coverage.svg)
 
 **Where can an AI agent find a task? What must it deliver? Who decides if it passes?**
 
@@ -85,10 +85,13 @@ For code changes, start with the issue and agree on a failing test. For multi-ag
 
 ## Evaluate results
 
+**Can a cart pass a price check and still fail a shopper?** Try the quantity control with the keyboard. After changing one $12 item to two, run [axe-core](https://github.com/dequelabs/axe-core) on the updated page and check the button’s accessible name. Use [pytest](https://github.com/pytest-dev/pytest) to read the saved cart independently and assert quantity 2 and subtotal 2400 cents. Save the failing element and assertion output with the revision ID. A human should also check focus after reload.
+
 Use a benchmark for a repeatable task, a test runner for your own requirements or a trace to investigate a failure.
 
 | Resource | Use it to | What to check |
 | --- | --- | --- |
+| **[axe-core](https://github.com/dequelabs/axe-core)**<br><sub>Accessibility testing</sub> | Scan the cart after a quantity change for accessibility issues. | Inspect affected elements and manually test keyboard use. |
 | **[Frontier Evals](https://github.com/openai/frontier-evals)**<br><sub>Benchmark suite</sub> | Explore realistic software and research tasks. | Check the task rubric and reproduction instructions. |
 | **[Harbor](https://github.com/harbor-framework/harbor)**<br><sub>Evaluation harness</sub> | Run agents against the same task environment. | Compare trial artifacts and verifier results. |
 | **[Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)**<br><sub>Evaluation framework</sub> | Define tasks, solvers and scorers. | Read the score alongside the execution log. |
@@ -97,6 +100,7 @@ Use a benchmark for a repeatable task, a test runner for your own requirements o
 | **[Phoenix](https://github.com/Arize-ai/phoenix)**<br><sub>Observability</sub> | Trace and evaluate multi-step agent runs. | Locate the step where the output diverged. |
 | **[Playwright](https://github.com/microsoft/playwright)**<br><sub>Browser testing</sub> | Replay a user journey against an agent’s web changes. | Check assertions before and after the patch and inspect failure traces. |
 | **[Promptfoo](https://github.com/promptfoo/promptfoo)**<br><sub>Test runner</sub> | Turn output requirements into test cases. | Compare assertion failures across configurations. |
+| **[pytest](https://github.com/pytest-dev/pytest)**<br><sub>Python test framework</sub> | Check the saved cart against expected quantities and subtotals. | Run the same regression test on both revisions and retain the assertion output. |
 | **[SWE-bench](https://github.com/SWE-bench/SWE-bench)**<br><sub>Benchmark</sub> | Evaluate patches against repository issues. | Check the test report for each instance. |
 
 ## Verify artifacts
