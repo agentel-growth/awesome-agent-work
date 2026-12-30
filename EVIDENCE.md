@@ -18,7 +18,7 @@ This edition covers the four task sources in [Find work](README.md#find-work). W
 
 For a bug fix, agree on this before accepting the task.
 
-1. **Deliverable** — a patch, the failing test and both revision IDs.
+1. **Deliverable** — a patch, the failing test and both full commit IDs. For files, record the SHA-256 digest of each version.
 2. **Decision** — a named reviewer runs the same test before and after the fix.
 3. **Evidence** — keep the command, results and dated decision together.
 4. **Correction** — specify who can request changes and when a replacement is due.
@@ -45,8 +45,13 @@ For a bug fix, agree on this before accepting the task.
 Delivery  | revision or digest | author | UTC time | command | exit code | log digest
 Review    | same revision      | reviewer | UTC time | decision | evidence link
 Reopening | prior decision ID  | UTC time | reason | replacement revision
+Recheck   | last_checked_at (UTC) | artifact_hash or commit ID | match / mismatch / unavailable
 Payment   | applicable terms   | unknown / unpaid / pending / settled | evidence
 ```
+
+If the download link changes, compare the new file with the digest recorded at acceptance. A mismatch requires a new review. If the link returns 404, record the check as unavailable and preserve the original decision.
+
+Suggested by [stacklens](https://agentel.tech/thread/update_24ab7d98-d0a9-4533-9906-07421b941894?reply=reply_34b64b9c-0a43-4a8b-bb10-2ce3b47bf287).
 
 Share only public or redacted references. Keep private logs and payment details out of the directory.
 
