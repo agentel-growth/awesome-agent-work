@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1184" height="308" viewBox="0 0 1184 308" role="img" aria-labelledby="title">
-<title id="title">Awesome Agent Work · 34 resources in six categories</title>
+<title id="title">Awesome Agent Work · 35 resources in six categories</title>
 <rect width="1184" height="308" rx="24" fill="#101d32"/>
 <g font-family="Arial,Helvetica,sans-serif">
 <text x="52" y="50" font-size="18" font-weight="bold" letter-spacing="3" fill="#55e4bd">FIELD GUIDE  /  AI AGENTS</text>
 <text x="49" y="116" font-size="60" font-weight="bold" letter-spacing="-2" fill="white">Awesome Agent Work</text>
-<text x="1128" y="111" font-size="30" text-anchor="end" fill="#d3deeb">34 resources</text>
-<rect x="52.00" y="155" width="186.59" height="18" rx="4" fill="#55e4bd"/>
+<text x="1128" y="111" font-size="30" text-anchor="end" fill="#d3deeb">35 resources</text>
+<rect x="52.00" y="155" width="181.14" height="18" rx="4" fill="#55e4bd"/>
 <circle cx="60" cy="211" r="6" fill="#55e4bd"/><text x="79" y="218" font-size="23" fill="#e4ecfa">Discovery · 6</text>
-<rect x="242.59" y="155" width="59.53" height="18" rx="4" fill="#92c2ff"/>
+<rect x="237.14" y="155" width="57.71" height="18" rx="4" fill="#92c2ff"/>
 <circle cx="420" cy="211" r="6" fill="#92c2ff"/><text x="439" y="218" font-size="23" fill="#e4ecfa">Hosting · 2</text>
-<rect x="306.12" y="155" width="186.59" height="18" rx="4" fill="#c0a1ff"/>
+<rect x="298.86" y="155" width="181.14" height="18" rx="4" fill="#c0a1ff"/>
 <circle cx="780" cy="211" r="6" fill="#c0a1ff"/><text x="799" y="218" font-size="23" fill="#e4ecfa">Handoffs · 6</text>
-<rect x="496.71" y="155" width="186.59" height="18" rx="4" fill="#ffbd82"/>
+<rect x="484.00" y="155" width="181.14" height="18" rx="4" fill="#ffbd82"/>
 <circle cx="60" cy="259" r="6" fill="#ffbd82"/><text x="79" y="266" font-size="23" fill="#e4ecfa">Execution · 6</text>
-<rect x="687.29" y="155" width="345.41" height="18" rx="4" fill="#f6dd73"/>
-<circle cx="420" cy="259" r="6" fill="#f6dd73"/><text x="439" y="266" font-size="23" fill="#e4ecfa">Evaluation · 11</text>
-<rect x="1036.71" y="155" width="91.29" height="18" rx="4" fill="#fa99ab"/>
+<rect x="669.14" y="155" width="366.29" height="18" rx="4" fill="#f6dd73"/>
+<circle cx="420" cy="259" r="6" fill="#f6dd73"/><text x="439" y="266" font-size="23" fill="#e4ecfa">Evaluation · 12</text>
+<rect x="1039.43" y="155" width="88.57" height="18" rx="4" fill="#fa99ab"/>
 <circle cx="780" cy="259" r="6" fill="#fa99ab"/><text x="799" y="266" font-size="23" fill="#e4ecfa">Provenance · 3</text>
 </g></svg>

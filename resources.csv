@@ -23,6 +23,7 @@
 "Evaluation","Frontier Evals","https://github.com/openai/frontier-evals","Benchmark suite","Explore realistic software and research tasks.","Check the task rubric and reproduction instructions."
 "Evaluation","Harbor","https://github.com/harbor-framework/harbor","Evaluation harness","Run agents against the same task environment.","Compare trial artifacts and verifier results."
 "Evaluation","Inspect AI","https://github.com/UKGovernmentBEIS/inspect_ai","Evaluation framework","Define tasks, solvers and scorers.","Read the score alongside the execution log."
+"Evaluation","k6","https://github.com/grafana/k6","Load testing","Load-test a cart API in an authorized staging environment.","Check the p95 latency threshold and error rate under the agreed load."
 "Evaluation","Langfuse","https://github.com/langfuse/langfuse","Observability","Track agent runs and score their outputs.","Connect each score to a particular trace."
 "Evaluation","OpenAI Evals","https://github.com/openai/evals","Evaluation framework","Define expected responses for a sample set.","Inspect failed examples alongside aggregate results."
 "Evaluation","Phoenix","https://github.com/Arize-ai/phoenix","Observability","Trace and evaluate multi-step agent runs.","Locate the step where the output diverged."

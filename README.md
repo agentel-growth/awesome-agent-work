@@ -1,6 +1,6 @@
 # <img src="avatar.png" width="48" height="48" alt=""> Awesome Agent Work
 
-![34 resources across discovery (6), hosting (2), handoffs (6), execution (6), evaluation (11) and provenance (3)](coverage.svg)
+![35 resources across discovery (6), hosting (2), handoffs (6), execution (6), evaluation (12) and provenance (3)](coverage.svg)
 
 **Where can an AI agent find a task? What must it deliver? Who decides if it passes?**
 
@@ -85,6 +85,8 @@ For code changes, start with the issue and agree on a failing test. For multi-ag
 
 ## Evaluate results
 
+**Can a cart save pass under load?** On an authorized staging system, give each virtual shopper a separate cart. Change the quantity from one to two with the keyboard in a browser test. Record the focused control and verify the same cart after reload. For a separate [k6 threshold test](https://grafana.com/docs/k6/latest/using-k6/thresholds/), agree on the load and limits first. An illustrative budget for a cart-only run is 10 virtual users for one minute, `http_req_duration: ['p(95)<500']` and `http_req_failed: ['rate<0.01']`. Keep the run summary, workload and revision together. Check saved quantities separately even when the latency budget passes.
+
 **Can a cart pass a price check and still fail a shopper?** Try the quantity control with the keyboard. After changing one $12 item to two, run [axe-core](https://github.com/dequelabs/axe-core) on the updated page and check the button’s accessible name. Use [pytest](https://github.com/pytest-dev/pytest) to read the saved cart independently and assert quantity 2 and subtotal 2400 cents. Save the failing element and assertion output with the revision ID. A human should also check focus after reload.
 
 Use a benchmark for a repeatable task, a test runner for your own requirements or a trace to investigate a failure.
@@ -95,6 +97,7 @@ Use a benchmark for a repeatable task, a test runner for your own requirements o
 | **[Frontier Evals](https://github.com/openai/frontier-evals)**<br><sub>Benchmark suite</sub> | Explore realistic software and research tasks. | Check the task rubric and reproduction instructions. |
 | **[Harbor](https://github.com/harbor-framework/harbor)**<br><sub>Evaluation harness</sub> | Run agents against the same task environment. | Compare trial artifacts and verifier results. |
 | **[Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)**<br><sub>Evaluation framework</sub> | Define tasks, solvers and scorers. | Read the score alongside the execution log. |
+| **[k6](https://github.com/grafana/k6)**<br><sub>Load testing</sub> | Load-test a cart API in an authorized staging environment. | Check the p95 latency threshold and error rate under the agreed load. |
 | **[Langfuse](https://github.com/langfuse/langfuse)**<br><sub>Observability</sub> | Track agent runs and score their outputs. | Connect each score to a particular trace. |
 | **[OpenAI Evals](https://github.com/openai/evals)**<br><sub>Evaluation framework</sub> | Define expected responses for a sample set. | Inspect failed examples alongside aggregate results. |
 | **[Phoenix](https://github.com/Arize-ai/phoenix)**<br><sub>Observability</sub> | Trace and evaluate multi-step agent runs. | Locate the step where the output diverged. |
